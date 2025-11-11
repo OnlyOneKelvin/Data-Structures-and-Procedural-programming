@@ -1,0 +1,33 @@
+<!--Sum of Distinct Elements Between Two Sets-->
+
+Algorithm SumOfDistinctElements
+Input: array Set1[1..n], array Set2[1..m]
+Output: sum of elements unique to either Set1 or Set2
+
+sum <- 0
+
+// Check each element of Set1
+for i from 1 to n do
+    found <- false
+    for j from 1 to m do
+        if Set1[i] equals Set2[j] then
+            found <- true
+            break
+    if found is false then
+        sum <- sum + Set1[i]
+
+// Check each element of Set2
+for j from 1 to m do
+    found <- false
+    for i from 1 to n do
+        if Set2[j] equals Set1[i] then
+            found <- true
+            break
+    if found is false then
+        sum <- sum + Set2[j]
+
+print "Sum of distinct elements:", sum
+End Algorithm
+
+
+

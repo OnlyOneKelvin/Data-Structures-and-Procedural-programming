@@ -1,0 +1,39 @@
+<!--Dot Product of Two Vectors-->
+
+Procedure DotProduct(Vector1[1..n], Vector2[1..n], n, Result)
+    Result <- 0
+    for i from 1 to n do
+        Result <- Result + Vector1[i] * Vector2[i]
+End Procedure
+
+
+Function DotProductFunction(Vector1[1..n], Vector2[1..n], n) returns Number
+    Result <- 0
+    for i from 1 to n do
+        Result <- Result + Vector1[i] * Vector2[i]
+    return Result
+End Function
+
+
+Algorithm CheckOrthogonalVectors
+Input: Array of vector pairs Vector1[1..n], Vector2[1..n], NumberOfPairs p
+Output: Print whether each pair of vectors is orthogonal
+
+// Using Procedure
+for k from 1 to p do
+    ps <- 0
+    call DotProduct(Vector1[k], Vector2[k], n, ps)
+    if ps equals 0 then
+        print "Vector pair", k, "is orthogonal"
+    else
+        print "Vector pair", k, "is NOT orthogonal"
+
+// Using Function
+for k from 1 to p do
+    ps <- DotProductFunction(Vector1[k], Vector2[k], n)
+    if ps equals 0 then
+        print "Vector pair", k, "is orthogonal"
+    else
+        print "Vector pair", k, "is NOT orthogonal"
+
+End Algorithm
